@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Regression Test Suite" verbose="2" parallel="false" thread-count="1">
+    
+    <parameter name="browser" value="chromium"/>
+    <parameter name="headless" value="false"/>
+    <parameter name="baseUrl" value="https://opensource-demo.orangehrmlive.com"/>
+    
+    <test name="Login Functionality Tests" preserve-order="true">
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest">
+                <methods>
+                    <include name="testLoginPageElements"/>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testLoginWithCustomCredentials"/>
+                    <include name="testLoginWithInvalidCredentials"/>
+                    <include name="testLoginWithEmptyUsername"/>
+                    <include name="testLoginWithEmptyPassword"/>
+                    <include name="testLoginWithEmptyCredentials"/>
+                    <include name="testForgotPasswordLink"/>
+                    <include name="testLoginFieldClearing"/>
+                    <include name="testLoginPageRefresh"/>
+                    <include name="testLoginWithSpecialCharacters"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="Dashboard Functionality Tests" preserve-order="true">
+        <classes>
+            <class name="com.qa.orangehrm.tests.DashboardTest">
+                <methods>
+                    <include name="testDashboardElementsAfterLogin"/>
+                    <include name="testNavigateToAdminSection"/>
+                    <include name="testNavigateToPIMSection"/>
+                    <include name="testNavigateToLeaveSection"/>
+                    <include name="testNavigateToTimeSection"/>
+                    <include name="testNavigateToRecruitmentSection"/>
+                    <include name="testNavigateToMyInfoSection"/>
+                    <include name="testNavigateToPerformanceSection"/>
+                    <include name="testNavigateToDirectorySection"/>
+                    <include name="testNavigateToMaintenanceSection"/>
+                    <include name="testNavigateToBuzzSection"/>
+                    <include name="testLogoutFunctionality"/>
+                    <include name="testDashboardRefresh"/>
+                    <include name="testMultipleSectionNavigation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+            <listeners>
+            <listener class-name="com.qa.orangehrm.listeners.ExtentReportListener"/>
+            <listener class-name="com.qa.orangehrm.listeners.ScreenshotListener"/>
+        </listeners>
+    
+    <groups>
+        <run>
+            <include name="smoke"/>
+            <include name="regression"/>
+        </run>
+    </groups>
+    
+    <test name="Smoke Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest">
+                <methods>
+                    <include name="testLoginPageElements"/>
+                    <include name="testSuccessfulLogin"/>
+                </methods>
+            </class>
+            <class name="com.qa.orangehrm.tests.DashboardTest">
+                <methods>
+                    <include name="testDashboardElementsAfterLogin"/>
+                    <include name="testLogoutFunctionality"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="Full Regression Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.qa.orangehrm.tests.LoginTest"/>
+            <class name="com.qa.orangehrm.tests.DashboardTest"/>
+        </classes>
+    </test>
+    
+</suite>
